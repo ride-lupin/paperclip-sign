@@ -1,7 +1,6 @@
-import { useState } from 'react';
 import { useForm, useFieldArray } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Plus } from 'lucide-react';
+import { Plus, Trash2 } from 'lucide-react';
 import { SendContractInputSchema, type SendContractInput } from '@contract-signing/shared';
 import {
   Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle,
@@ -9,7 +8,6 @@ import {
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { SignerRow } from './SignerRow';
 
 interface SendDialogProps {
   open: boolean;
@@ -47,34 +45,37 @@ export function SendDialog({ open, onOpenChange, onSend, isPending }: SendDialog
               <Label className="mb-2 block">서명자 목록</Label>
               <div className="space-y-2">
                 {fields.map((field, index) => (
-                  <SignerRow
-                    key={field.id}
-                    index={index}
-                    email={field.email}
-                    name={field.name ?? ''}
-                    onEmailChange={(email) => {
-                      /* controlled via register */
-                    }}
-                    onNameChange={() => {}}
-                    onDelete={() => remove(index)}
-                    canDelete={fields.length > 1}
-                  />
+                  <div key={field.id} className="flex items-center gap-2">
+                    <span className="text-sm text-muted-foreground w-5 shrink-0">{index + 1}.</span>
+                    <Input
+                      type="email"
+                      {...register(`signers.${index}.email`)}
+                      placeholder="이메일"
+                      className="h-8 text-sm"
+                    />
+                    <Input
+                      {...register(`signers.${index}.name`)}
+                      placeholder="이름 (선택)"
+                      className="h-8 text-sm"
+                    />
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      className="h-8 w-8 shrink-0 text-muted-foreground hover:text-destructive"
+                      onClick={() => remove(index)}
+                      disabled={fields.length <= 1}
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </Button>
+                  </div>
                 ))}
-                {/* Use register for controlled inputs */}
-                <div className="space-y-2">
-                  {fields.map((field, index) => (
-                    <div key={`${field.id}-inputs`} className="hidden">
-                      <input {...register(`signers.${index}.email`)} />
-                      <input {...register(`signers.${index}.name`)} />
-                    </div>
-                  ))}
-                </div>
               </div>
               {errors.signers && (
                 <p className="text-sm text-destructive mt-1">
                   {typeof errors.signers.message === 'string'
                     ? errors.signers.message
-                    : '서명자를 한 명 이상 추가해주세요.'}
+                    : '서명자를 올바르게 입력해주세요.'}
                 </p>
               )}
               <Button
@@ -98,9 +99,6 @@ export function SendDialog({ open, onOpenChange, onSend, isPending }: SendDialog
                 {...register('expiresInDays', { valueAsNumber: true })}
                 className="mt-1"
               />
-              {errors.expiresInDays && (
-                <p className="text-sm text-destructive mt-1">{errors.expiresInDays.message}</p>
-              )}
             </div>
           </div>
           <DialogFooter>
