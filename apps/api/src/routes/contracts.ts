@@ -286,9 +286,12 @@ contractsRouter.get('/:id/pdf', async (c) => {
     signerNames: contract.signers.map((s) => s.name),
   });
 
-  c.header('Content-Type', 'application/pdf');
-  c.header('Content-Disposition', `attachment; filename="contract-${contractId}.pdf"`);
-  return c.body(pdfBuffer as unknown as ReadableStream);
+  return new Response(new Uint8Array(pdfBuffer), {
+    headers: {
+      'Content-Type': 'application/pdf',
+      'Content-Disposition': `attachment; filename="contract-${contractId}.pdf"`,
+    },
+  });
 });
 
 // Helper

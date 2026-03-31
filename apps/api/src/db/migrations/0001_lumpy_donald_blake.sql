@@ -1,0 +1,1 @@
+CREATE INDEX IF NOT EXISTS "idx_contracts_expires_at" ON "contracts" ("expires_at");

@@ -49,6 +49,7 @@ export const contracts = pgTable(
   (t) => ({
     senderIdx: index('idx_contracts_sender_id').on(t.senderId),
     statusIdx: index('idx_contracts_status').on(t.status),
+    expiresAtIdx: index('idx_contracts_expires_at').on(t.expiresAt),
   })
 );
 
