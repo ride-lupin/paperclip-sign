@@ -1,0 +1,16 @@
+{
+  "sessionCount": 120,
+  "lastSession": {
+    "startedAt": "2026-03-31T01:24:50.742Z",
+    "platform": "claude",
+    "level": "Starter"
+  },
+  "pdca": {
+    "feature": "template2",
+    "phase": "archived",
+    "startedAt": "2026-03-25",
+    "matchRate": 97,
+    "archivedAt": "2026-03-25",
+    "archivedTo": "docs/archive/2026-03/14-template2/"
+  }
+}

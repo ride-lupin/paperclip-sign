@@ -1,0 +1,38 @@
+{
+  "name": "@contract-signing/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "type-check": "tsc --noEmit",
+    "db:generate": "drizzle-kit generate:pg",
+    "db:migrate": "drizzle-kit push:pg",
+    "db:studio": "drizzle-kit studio",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@contract-signing/shared": "workspace:*",
+    "@hono/zod-validator": "^0.4",
+    "bcryptjs": "^2",
+    "dotenv": "^16",
+    "drizzle-orm": "^0.30",
+    "hono": "^4",
+    "nodemailer": "^6",
+    "postgres": "^3",
+    "puppeteer": "^22",
+    "resend": "^3",
+    "zod": "^3"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2",
+    "@types/nodemailer": "^6",
+    "@types/node": "^20",
+    "drizzle-kit": "^0.20",
+    "tsx": "^4",
+    "typescript": "^5",
+    "vitest": "^2"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "@contract-signing/shared",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./src/schemas/index.ts",
+  "types": "./src/schemas/index.ts",
+  "exports": {
+    ".": "./src/schemas/index.ts"
+  },
+  "scripts": {
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "^3"
+  },
+  "devDependencies": {
+    "typescript": "^5"
+  }
+}
