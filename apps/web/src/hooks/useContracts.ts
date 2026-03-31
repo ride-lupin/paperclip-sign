@@ -59,10 +59,14 @@ export function useCreateContract() {
   });
 }
 
-export function useUpdateContract(id: string) {
+export function useUpdateContract() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async (input: {
+    mutationFn: async ({
+      id,
+      ...input
+    }: {
+      id: string;
       title?: string;
       content?: string;
       fields?: ContractFieldInput[];
@@ -72,7 +76,7 @@ export function useUpdateContract(id: string) {
         .json<{ contract: Contract }>();
       return data.contract;
     },
-    onSuccess: () => {
+    onSuccess: (_, { id }) => {
       void queryClient.invalidateQueries({ queryKey: ['contract', id] });
       void queryClient.invalidateQueries({ queryKey: ['contracts'] });
     },

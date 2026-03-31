@@ -25,7 +25,7 @@ export function ContractEditorPage() {
 
   const { data: existingContract } = useContract(id ?? '');
   const createMutation = useCreateContract();
-  const updateMutation = useUpdateContract(id ?? '');
+  const updateMutation = useUpdateContract();
   const sendMutation = useSendContract(id ?? '');
 
   const [title, setTitle] = useState('');
@@ -33,6 +33,7 @@ export function ContractEditorPage() {
   const [fields, setFields] = useState<FieldWithId[]>([]);
   const [showSendDialog, setShowSendDialog] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
 
   useEffect(() => {
     if (existingContract) {
@@ -66,17 +67,20 @@ export function ContractEditorPage() {
   };
 
   const handleSave = async () => {
+    setSaveError(null);
     setIsSaving(true);
     try {
       const fieldsPayload = fields.map(({ _id: _unused, ...f }) => f);
       if (isEdit) {
-        await updateMutation.mutateAsync({ title, content, fields: fieldsPayload });
+        await updateMutation.mutateAsync({ id: id!, title, content, fields: fieldsPayload });
       } else {
         const created = await createMutation.mutateAsync({ title, content });
-        await updateMutation.mutateAsync({ fields: fieldsPayload });
+        await updateMutation.mutateAsync({ id: created.id, fields: fieldsPayload });
         navigate(`/contracts/${created.id}/edit`);
         return;
       }
+    } catch (err) {
+      setSaveError(err instanceof Error ? err.message : '저장에 실패했습니다. 다시 시도해주세요.');
     } finally {
       setIsSaving(false);
     }
@@ -122,6 +126,13 @@ export function ContractEditorPage() {
           )}
         </div>
       </div>
+
+      {/* Error banner */}
+      {saveError && (
+        <div className="bg-destructive/10 border-b border-destructive/20 px-4 py-2 text-sm text-destructive">
+          {saveError}
+        </div>
+      )}
 
       {/* Main editor area + sidebars */}
       <div className="flex flex-1 overflow-hidden">
